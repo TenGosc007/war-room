@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' https://community.akamai.steamstatic.com data:">
+    <title>Losowanie skinów</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <p class="eyebrow">Mini gra</p>
+      <h1>Losowanie skinów</h1>
+      <p class="description">Kliknij przycisk i sprawdź, jaki skin zatrzyma się na środku karuzeli.</p>
+
+      <section class="carousel-shell" aria-label="Karuzela skinów">
+        <div class="pointer"></div>
+        <div id="carousel" class="carousel">
+          <div id="carousel-track" class="carousel-track"></div>
+        </div>
+      </section>
+
+      <section class="result" aria-live="polite">
+        <img id="skin-image" class="skin-image" alt="" hidden>
+        <div>
+          <p id="rarity" class="rarity">Ładowanie</p>
+          <h2 id="skin-name">Pobieram listę skinów…</h2>
+          <p id="skin-weapon" class="weapon">Chwilę to potrwa.</p>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="draw" type="button" disabled>Losuj skin</button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+      </div>
+
+      <p id="status" class="status">Pobieranie danych z API…</p>
+      <p id="counter" class="counter">Liczba losowań: 0</p>
+
+      <section class="history-section">
+        <h3>Ostatnie wyniki</h3>
+        <ol id="history" class="history"></ol>
+      </section>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
