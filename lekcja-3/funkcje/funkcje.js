@@ -8,17 +8,24 @@
 function powitaj(nick) {
   // TODO: Zwróć napis "Witaj na arenie, <nick>!"
   // Przykład: powitaj("Miron") → "Witaj na arenie, Miron!"
+  return "Witaj na arenie, " + nick + "!";
 }
 
 // ---------- CZĘŚĆ 2: Funkcja z dwoma parametrami ----------
 function kosztEkwipunku(cena, liczba) {
   // TODO: Zwróć łączny koszt zakupów: cena razy liczba sztuk.
   // Przykład: kosztEkwipunku(15, 3) → 45
+  return cena * liczba;
 }
 
 // ---------- CZĘŚĆ 3: Funkcja zwracająca prawdę/fałsz ----------
 function wystarczyMany(mana, koszt) {
   // TODO: Zwróć true, gdy mana >= koszt, a w przeciwnym razie false.
+  if (mana >= koszt) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 // ---------- CZĘŚĆ 4: Funkcja wywołuje funkcję ----------
@@ -27,6 +34,11 @@ function rzucZaklecie(nick, mana, koszt) {
   // TODO: Użyj wystarczyMany(mana, koszt) w if / else:
   //   gdy starcza many  → zwróć "<nick> rzuca zaklęcie za <koszt> many!"
   //   gdy za mało many  → zwróć "<nick> ma za mało many (<mana>/<koszt>)"
+  if (wystarczyMany(mana, koszt) == true) {
+    return nick + " rzuca zaklęcie za " + koszt + " many!";
+  } else {
+    return nick + " ma za mało many (" + mana + "/" + koszt + ")";
+  }
 }
 
 // ---------- CZĘŚĆ 5: Napisz funkcję SAM od zera ----------
@@ -46,7 +58,7 @@ function sredniRzut(rzut1, rzut2, rzut3) {
 // --------------------------------------------
 if (!process.env.VITEST) {
   console.log(powitaj("Miron"));
-  console.log("3 mikstury po 15 złota:", kosztEkwipunku(15, 3), "złota");
+  console.log("3 mikstury po 5 złota:", kosztEkwipunku(5, 3), "złota");
   console.log("Czy starczy many? (30/40):", wystarczyMany(30, 40));
   console.log(rzucZaklecie("Miron", 50, 40));
   console.log(rzucZaklecie("Ela", 10, 40));
